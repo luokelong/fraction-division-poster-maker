@@ -4,7 +4,6 @@ import { WorkspaceLayout } from './components/WorkspaceLayout';
 import { PosterCanvas } from './components/PosterCanvas';
 import { THEME_OPTIONS } from './components/posterThemes';
 import type {
-  GradePresetId,
   HostContext,
   HostTier,
   PaperSize,
@@ -17,7 +16,6 @@ import type {
 import {
   ALL_POSTER_IDS,
   DIVISION_CORE_POSTER_IDS,
-  GRADE_PRESETS,
   POSTER_DEFINITIONS,
   clampInt,
   computeFractionDivision,
@@ -41,24 +39,22 @@ const TOOL_SLUG = 'fraction-division-poster-maker';
 const FORM_STORAGE_KEY = buildStorageKey(TOOL_SLUG, 1);
 
 const DEFAULT_FORM_STATE: PosterFormState = {
-  classroomLabel: GRADE_PRESETS['grades-4-5'].classroomLabel,
-  gradePreset: 'grades-4-5',
+  classroomLabel: 'Math Reference Set · Fractions & Division',
   showDivisionNotes: true,
   selectedPosters: [...ALL_POSTER_IDS],
-  simplifyNumerator: GRADE_PRESETS['grades-4-5'].simplifyNumerator,
-  simplifyDenominator: GRADE_PRESETS['grades-4-5'].simplifyDenominator,
-  divNumA: GRADE_PRESETS['grades-4-5'].divNumA,
-  divDenA: GRADE_PRESETS['grades-4-5'].divDenA,
-  divNumB: GRADE_PRESETS['grades-4-5'].divNumB,
-  divDenB: GRADE_PRESETS['grades-4-5'].divDenB,
-  wallMaxDenominator: GRADE_PRESETS['grades-4-5'].wallMaxDenominator,
+  simplifyNumerator: 12,
+  simplifyDenominator: 16,
+  divNumA: 3,
+  divDenA: 5,
+  divNumB: 2,
+  divDenB: 3,
+  wallMaxDenominator: 10,
   paperSize: 'letter',
   themeId: 'ink-saver',
 };
 
 const VALID_THEME_IDS = new Set<ThemeId>(THEME_OPTIONS.map((option) => option.id));
 const VALID_POSTER_IDS = new Set<PosterId>(ALL_POSTER_IDS);
-const VALID_PRESETS = new Set<GradePresetId>(['grades-3-4', 'grades-4-5', 'grades-5-6']);
 
 function sanitizeFormState(
   raw: Record<string, unknown>,
@@ -68,11 +64,6 @@ function sanitizeFormState(
     typeof raw.classroomLabel === 'string'
       ? raw.classroomLabel.slice(0, 64)
       : defaults.classroomLabel;
-
-  const gradePreset: GradePresetId =
-    typeof raw.gradePreset === 'string' && VALID_PRESETS.has(raw.gradePreset as GradePresetId)
-      ? (raw.gradePreset as GradePresetId)
-      : defaults.gradePreset;
 
   const showDivisionNotes =
     typeof raw.showDivisionNotes === 'boolean'
@@ -128,7 +119,6 @@ function sanitizeFormState(
 
   return {
     classroomLabel,
-    gradePreset,
     showDivisionNotes,
     selectedPosters,
     simplifyNumerator,
@@ -161,7 +151,6 @@ export default function App() {
 
   const {
     classroomLabel,
-    gradePreset,
     showDivisionNotes,
     selectedPosters,
     simplifyNumerator,
@@ -329,28 +318,9 @@ export default function App() {
     showToast({
       tone: 'info',
       title: 'Workspace reset',
-      detail: 'Restored all 8 posters, Grades 4–5 examples, US Letter size, and Ink Saver theme.',
+      detail: 'Restored all 8 posters, default worked examples, US Letter size, and Ink Saver theme.',
     });
   }, [setFormState, showToast]);
-
-  const handleSelectGradePreset = useCallback(
-    (presetId: GradePresetId) => {
-      const preset = GRADE_PRESETS[presetId];
-      setFormState((prev) => ({
-        ...prev,
-        gradePreset: presetId,
-        classroomLabel: preset.classroomLabel,
-        simplifyNumerator: preset.simplifyNumerator,
-        simplifyDenominator: preset.simplifyDenominator,
-        divNumA: preset.divNumA,
-        divDenA: preset.divDenA,
-        divNumB: preset.divNumB,
-        divDenB: preset.divDenB,
-        wallMaxDenominator: preset.wallMaxDenominator,
-      }));
-    },
-    [setFormState]
-  );
 
   const handleTogglePoster = useCallback(
     (posterId: PosterId) => {
@@ -672,11 +642,11 @@ export default function App() {
 
   const controls = (
     <>
-      {/* 1. Poster Set & Presets */}
-      <section aria-labelledby="section-presets" className="space-y-3.5">
+      {/* 1. Poster Header & Notes */}
+      <section aria-labelledby="section-header-notes" className="space-y-3.5">
         <div className="flex items-center justify-between gap-2">
-          <h2 id="section-presets" className="text-xs font-semibold text-slate-900">
-            1. Poster Set &amp; Presets
+          <h2 id="section-header-notes" className="text-xs font-semibold text-slate-900">
+            1. Poster Header &amp; Notes
           </h2>
           <button
             type="button"
@@ -702,43 +672,9 @@ export default function App() {
             value={classroomLabel}
             maxLength={64}
             onChange={(e) => updateFormField('classroomLabel', e.target.value)}
-            placeholder="Grades 4–5 Math Reference · Fractions & Division"
+            placeholder="Math Reference Set · Fractions & Division"
             className="w-full min-h-[40px] px-3 py-2 text-base lg:text-sm text-slate-900 bg-slate-50/70 border border-slate-300 rounded-xl placeholder:text-slate-400 hover:border-slate-400 focus:bg-white focus:border-slate-900 focus:ring-2 focus:ring-slate-900/10 focus:outline-none transition-colors"
           />
-        </div>
-
-        {/* Grade Level Presets */}
-        <div className="space-y-1.5">
-          <span className="text-xs font-medium text-slate-700 block">
-            Grade Level Preset
-          </span>
-          <div
-            role="group"
-            aria-label="Grade level preset"
-            className="grid grid-cols-3 gap-1 p-1 bg-slate-100 border border-slate-200/80 rounded-xl"
-          >
-            {(['grades-3-4', 'grades-4-5', 'grades-5-6'] as GradePresetId[]).map(
-              (presetKey) => {
-                const preset = GRADE_PRESETS[presetKey];
-                const isSelected = gradePreset === presetKey;
-                return (
-                  <button
-                    key={presetKey}
-                    type="button"
-                    aria-pressed={isSelected}
-                    onClick={() => handleSelectGradePreset(presetKey)}
-                    className={`min-h-[34px] px-2 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-slate-900 ${
-                      isSelected
-                        ? 'bg-white text-slate-900 shadow-[0_1px_2px_rgba(15,23,42,0.08)]'
-                        : 'text-slate-600 hover:text-slate-900'
-                    }`}
-                  >
-                    {preset.shortLabel}
-                  </button>
-                );
-              }
-            )}
-          </div>
         </div>
 
         {/* Division Callout Toggle */}

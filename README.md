@@ -1,12 +1,12 @@
 # Fraction & Division Poster Maker
 
-Create a crisp, print-ready 8-poster classroom math reference pack in seconds right from your browser—no design software required. **Fraction & Division Poster Maker** lets teachers, homeschool parents, and students customize worked fraction and division examples, choose grade-level presets, select any subset of the 8 posters, switch between US Letter and A4 paper sizes, and download a 100% vector PDF built for razor-sharp wall posters and binder handouts.
+Create a crisp, print-ready 8-poster classroom math reference pack in seconds right from your browser—no design software required. **Fraction & Division Poster Maker** lets teachers, homeschool parents, and students customize worked fraction and division examples, select any subset of the 8 posters, switch between US Letter and A4 paper sizes, and download a 100% vector PDF built for razor-sharp wall posters and binder handouts.
 
 ## Key Features
 
 - **Complete 8-Poster Fractions & Division Set** — Includes **Converting Fractions**, **Fractions, Decimals & %**, **Fraction Operations & Division**, **Fractions & Division Rules**, **Comparing Fractions**, **Fraction Wall**, **Simplifying Fractions (GCF)**, and **Types of Fractions**.
 - **Selective Poster Printing (1–8 Pages)** — Check or uncheck individual posters under **2. Posters Included**, or use the one-click **All 8** and **Division 4** shortcuts to print the exact charts your unit needs.
-- **Grade Level Presets & Division Callouts** — Switch instantaneously between **Grades 3–4**, **Grades 4–5**, and **Grades 5–6** presets to adjust example difficulty and Fraction Wall depth, and toggle **Show division callouts** to reinforce how every fraction bar represents division (`a/b = a ÷ b`), Keep–Change–Flip steps, and unit division notation.
+- **Custom Footer Label & Division Callouts** — Personalize the **Classroom / Footer Label** (up to 64 characters) and toggle **Show division callouts** to reinforce how every fraction bar represents division (`a/b = a ÷ b`), Keep–Change–Flip steps, and unit division notation.
 - **Live Auto-Solved Math Examples** — Customize the **Simplifying Example (GCF Poster)** numerator and denominator to automatically rebuild both factor T-charts, circle the exact Greatest Common Factor, and calculate the simplest form. Edit the **Division Example (Operations Poster)** fractions to live-update the Keep–Change–Flip reciprocal steps and final reduced answer, and pick a **Fraction Wall Depth** of **Up to 1/8**, **Up to 1/10**, or **Up to 1/12**.
 - **100% Vector PDF Output** — Every pie sector, fraction bar, factor T-chart, and stacked equation exports as pure scalable vector paths so sheets stay sharp whether printed as desk handouts or enlarged to classroom wall posters.
 - **Instant US Letter & A4 Switching** — Toggle between **US Letter** (default) and **A4** directly beside the **Download Vector PDF** button, with 36 pt (0.5 in) print-safe margins on every page and **Fit / 75% / 100% / 125%** live preview zoom.
@@ -34,7 +34,7 @@ Create a crisp, print-ready 8-poster classroom math reference pack in seconds ri
 
 ## How to Use
 
-1. **Set Your Classroom Label & Grade Preset** — Under **1. Poster Set & Presets**, customize your **Classroom / Footer Label** (up to 64 characters), pick **Grades 3–4**, **Grades 4–5**, or **Grades 5–6**, and choose whether to display **Show division callouts**.
+1. **Set Your Footer Label & Division Notes** — Under **1. Poster Header & Notes**, customize your **Classroom / Footer Label** (up to 64 characters) and choose whether to display **Show division callouts**.
 2. **Choose Which Posters to Print** — Under **2. Posters Included**, check any combination of the 8 posters (or tap **All 8** / **Division 4**). Every selected poster updates immediately in the live vertical preview.
 3. **Tailor Live Worked Examples** — Under **3. Custom Worked Examples**, enter your own numerator and denominator for the **Simplifying Example (GCF Poster)**, adjust the two fractions in the **Division Example (Operations Poster)**, and select **Up to 1/8**, **Up to 1/10**, or **Up to 1/12** for the **Fraction Wall Depth**.
 4. **Pick a Print Theme & Paper Size** — Select **Ink Saver**, **Classroom Rainbow**, **Warm Boho**, or **Classic Navy** under **4. Print Themes**, and choose **US Letter** or **A4** in the top toolbar.
@@ -65,7 +65,7 @@ Yes. You can switch between **Classroom Rainbow**, **Warm Boho**, and **Classic 
 Free-tier exports using **Ink Saver** include a small, non-intrusive `PrintReadyTool.com` credit centered in the footer. Pro members export free themes watermark-free, and Pro themes never display a watermark.
 
 ### Will my customized posters stay saved if I refresh the browser?
-Yes. All of your custom examples, selected posters, grade preset, classroom label, paper size, and theme choice are automatically saved locally in your browser—privately on your device with no account required.
+Yes. All of your custom examples, selected posters, classroom label, paper size, and theme choice are automatically saved locally in your browser—privately on your device with no account required.
 
 ## Keywords
 

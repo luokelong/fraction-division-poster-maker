@@ -184,7 +184,7 @@ function ConvertingPoster({ x, y, width, height, palette, form }: PosterBodyProp
                     fill={palette.inkPrimary}
                     fontFamily={palette.bodyFont}
                     fontSize={9.8}
-                    fontWeight={500}
+                    fontWeight={400}
                     dominantBaseline="alphabetic"
                   >
                     {stepText}
@@ -366,7 +366,7 @@ function ConvertingPoster({ x, y, width, height, palette, form }: PosterBodyProp
               <g>
                 <text
                   x={exampleCenterX}
-                  y={centerTextY(rowY + rowH * 0.32, 11.5)}
+                  y={centerTextY(rowY + rowH * 0.28, 11.5)}
                   fill={palette.inkPrimary}
                   fontFamily={palette.bodyFont}
                   fontSize={11.5}
@@ -374,7 +374,7 @@ function ConvertingPoster({ x, y, width, height, palette, form }: PosterBodyProp
                   textAnchor="middle"
                   dominantBaseline="alphabetic"
                 >
-                  25% → 25 ÷ 100
+                  25% = 25 ÷ 100
                 </text>
                 <text
                   x={exampleCenterX}
@@ -395,7 +395,7 @@ function ConvertingPoster({ x, y, width, height, palette, form }: PosterBodyProp
               <g>
                 <text
                   x={exampleCenterX}
-                  y={centerTextY(rowY + rowH * 0.32, 11.5)}
+                  y={centerTextY(rowY + rowH * 0.28, 11.5)}
                   fill={palette.inkPrimary}
                   fontFamily={palette.bodyFont}
                   fontSize={11.5}
@@ -428,12 +428,12 @@ function ConvertingPoster({ x, y, width, height, palette, form }: PosterBodyProp
           y={y + height - 3}
           fill={palette.inkMuted}
           fontFamily={palette.bodyFont}
-          fontSize={8.5}
-          fontWeight={600}
+          fontSize={8.4}
+          fontWeight={400}
           textAnchor="middle"
           dominantBaseline="alphabetic"
         >
-          Division Key: Every fraction bar means division — numerator ÷ denominator (a/b = a ÷ b)
+          Division Key: Every fraction bar means division: numerator ÷ denominator (a/b = a ÷ b)
         </text>
       ) : null}
     </g>
@@ -681,9 +681,9 @@ function FractionOperationsPoster({
 
   const gap = 14;
   const cardH = (height - gap * 3) / 4;
-  const tileW = Math.min(104, width * 0.21);
-  const bodyX = x + tileW + 16;
-  const bodyW = width - tileW - 28;
+  const tileW = Math.min(100, width * 0.2);
+  const bodyX = x + tileW + 12;
+  const bodyW = width - tileW - 24;
   const bodyCenterX = bodyX + bodyW / 2;
 
   const cards = [
@@ -691,25 +691,25 @@ function FractionOperationsPoster({
       id: 'same-den',
       bandIdx: 0,
       heading: 'Adding or Subtracting with Common Denominators',
-      rule: 'Keep the same denominator, then add or subtract the numerators. Simplify if possible.',
+      rule: 'Keep the denominator, add or subtract the numerators, then simplify.',
     },
     {
       id: 'diff-den',
       bandIdx: 1,
       heading: 'Adding or Subtracting with Different Denominators',
-      rule: 'Find the Least Common Denominator (LCD), convert to equivalent fractions, then add or subtract.',
+      rule: 'Find the LCD, write equivalent fractions, then add or subtract.',
     },
     {
       id: 'multiply',
       bandIdx: 3,
       heading: 'Multiplying Fractions',
-      rule: 'Multiply numerator × numerator and denominator × denominator. Simplify the result.',
+      rule: 'Multiply numerator × numerator and denominator × denominator. Simplify.',
     },
     {
       id: 'divide',
       bandIdx: 5,
       heading: 'Dividing Fractions (Keep · Change · Flip)',
-      rule: 'Keep the first fraction, change ÷ to ×, and flip the second fraction to its reciprocal.',
+      rule: 'Keep the first fraction, change ÷ to ×, and flip the second fraction.',
     },
   ] as const;
 
@@ -917,7 +917,7 @@ function FractionOperationsPoster({
             {card.id === 'diff-den' ? (
               <g>
                 <StackedFraction
-                  x={bodyCenterX - 122}
+                  x={bodyCenterX - 120}
                   y={eqY}
                   numerator={3}
                   denominator={4}
@@ -925,20 +925,17 @@ function FractionOperationsPoster({
                   fill={palette.inkPrimary}
                   fontFamily={palette.bodyFont}
                 />
-                <text
-                  x={bodyCenterX - 94}
-                  y={centerTextY(eqY, 16)}
-                  fill={band.accentText}
-                  fontFamily={palette.bodyFont}
-                  fontSize={16}
-                  fontWeight={700}
-                  textAnchor="middle"
-                  dominantBaseline="alphabetic"
-                >
-                  −
-                </text>
+                <line
+                  x1={bodyCenterX - 97}
+                  y1={eqY}
+                  x2={bodyCenterX - 87}
+                  y2={eqY}
+                  stroke={band.accentText}
+                  strokeWidth={2.2}
+                  strokeLinecap="round"
+                />
                 <StackedFraction
-                  x={bodyCenterX - 66}
+                  x={bodyCenterX - 64}
                   y={eqY}
                   numerator={1}
                   denominator={3}
@@ -947,7 +944,7 @@ function FractionOperationsPoster({
                   fontFamily={palette.bodyFont}
                 />
                 <text
-                  x={bodyCenterX - 36}
+                  x={bodyCenterX - 34}
                   y={centerTextY(eqY, 16)}
                   fill={palette.inkPrimary}
                   fontFamily={palette.bodyFont}
@@ -959,7 +956,7 @@ function FractionOperationsPoster({
                   =
                 </text>
                 <StackedFraction
-                  x={bodyCenterX - 4}
+                  x={bodyCenterX - 2}
                   y={eqY}
                   numerator={9}
                   denominator={12}
@@ -967,18 +964,15 @@ function FractionOperationsPoster({
                   fill={palette.inkPrimary}
                   fontFamily={palette.bodyFont}
                 />
-                <text
-                  x={bodyCenterX + 27}
-                  y={centerTextY(eqY, 16)}
-                  fill={band.accentText}
-                  fontFamily={palette.bodyFont}
-                  fontSize={16}
-                  fontWeight={700}
-                  textAnchor="middle"
-                  dominantBaseline="alphabetic"
-                >
-                  −
-                </text>
+                <line
+                  x1={bodyCenterX + 23}
+                  y1={eqY}
+                  x2={bodyCenterX + 33}
+                  y2={eqY}
+                  stroke={band.accentText}
+                  strokeWidth={2.2}
+                  strokeLinecap="round"
+                />
                 <StackedFraction
                   x={bodyCenterX + 58}
                   y={eqY}
@@ -1092,16 +1086,23 @@ function FractionOperationsPoster({
             {card.id === 'divide' ? (
               <g>
                 {(() => {
-                  const compact = needsSimplify || hasMixed;
-                  const fSize = compact ? 13 : 14.5;
-                  const shiftLeft = compact ? -144 : -118;
-                  const step = compact ? 31 : 38;
+                  const hasExtraStep = needsSimplify || hasMixed;
+                  const totalSlots = hasExtraStep ? 11 : 9;
+                  const fSize = hasMixed ? 12 : hasExtraStep ? 12.5 : 14;
+                  const opSize = hasExtraStep ? 14 : 15.5;
+                  const sidePad = hasMixed ? 34 : 26;
+                  const step = Math.min(
+                    hasExtraStep ? 30 : 36,
+                    (bodyW - sidePad * 2) / (totalSlots - 1)
+                  );
+                  const slotX = (slotIdx: number) =>
+                    bodyCenterX + (slotIdx - (totalSlots - 1) / 2) * step;
 
                   return (
                     <g>
                       {/* Original division */}
                       <StackedFraction
-                        x={bodyCenterX + shiftLeft}
+                        x={slotX(0)}
                         y={eqY}
                         numerator={divCalc.numA}
                         denominator={divCalc.denA}
@@ -1110,11 +1111,11 @@ function FractionOperationsPoster({
                         fontFamily={palette.bodyFont}
                       />
                       <text
-                        x={bodyCenterX + shiftLeft + step}
-                        y={centerTextY(eqY, 15.5)}
+                        x={slotX(1)}
+                        y={centerTextY(eqY, opSize)}
                         fill={band.accentText}
                         fontFamily={palette.bodyFont}
-                        fontSize={15.5}
+                        fontSize={opSize}
                         fontWeight={700}
                         textAnchor="middle"
                         dominantBaseline="alphabetic"
@@ -1122,7 +1123,7 @@ function FractionOperationsPoster({
                         ÷
                       </text>
                       <StackedFraction
-                        x={bodyCenterX + shiftLeft + step * 2}
+                        x={slotX(2)}
                         y={eqY}
                         numerator={divCalc.numB}
                         denominator={divCalc.denB}
@@ -1131,11 +1132,11 @@ function FractionOperationsPoster({
                         fontFamily={palette.bodyFont}
                       />
                       <text
-                        x={bodyCenterX + shiftLeft + step * 3}
-                        y={centerTextY(eqY, 15.5)}
+                        x={slotX(3)}
+                        y={centerTextY(eqY, opSize)}
                         fill={palette.inkPrimary}
                         fontFamily={palette.bodyFont}
-                        fontSize={15.5}
+                        fontSize={opSize}
                         fontWeight={700}
                         textAnchor="middle"
                         dominantBaseline="alphabetic"
@@ -1145,7 +1146,7 @@ function FractionOperationsPoster({
 
                       {/* Keep · Change · Flip */}
                       <StackedFraction
-                        x={bodyCenterX + shiftLeft + step * 4}
+                        x={slotX(4)}
                         y={eqY}
                         numerator={divCalc.numA}
                         denominator={divCalc.denA}
@@ -1154,11 +1155,11 @@ function FractionOperationsPoster({
                         fontFamily={palette.bodyFont}
                       />
                       <text
-                        x={bodyCenterX + shiftLeft + step * 5}
-                        y={centerTextY(eqY, 15.5)}
+                        x={slotX(5)}
+                        y={centerTextY(eqY, opSize)}
                         fill={band.accentText}
                         fontFamily={palette.bodyFont}
-                        fontSize={15.5}
+                        fontSize={opSize}
                         fontWeight={700}
                         textAnchor="middle"
                         dominantBaseline="alphabetic"
@@ -1166,7 +1167,7 @@ function FractionOperationsPoster({
                         ×
                       </text>
                       <StackedFraction
-                        x={bodyCenterX + shiftLeft + step * 6}
+                        x={slotX(6)}
                         y={eqY}
                         numerator={divCalc.flipNum}
                         denominator={divCalc.flipDen}
@@ -1175,11 +1176,11 @@ function FractionOperationsPoster({
                         fontFamily={palette.bodyFont}
                       />
                       <text
-                        x={bodyCenterX + shiftLeft + step * 7}
-                        y={centerTextY(eqY, 15.5)}
+                        x={slotX(7)}
+                        y={centerTextY(eqY, opSize)}
                         fill={palette.inkPrimary}
                         fontFamily={palette.bodyFont}
-                        fontSize={15.5}
+                        fontSize={opSize}
                         fontWeight={700}
                         textAnchor="middle"
                         dominantBaseline="alphabetic"
@@ -1189,23 +1190,23 @@ function FractionOperationsPoster({
 
                       {/* Raw or Simplified Product */}
                       <StackedFraction
-                        x={bodyCenterX + shiftLeft + step * 8 + 4}
+                        x={slotX(8)}
                         y={eqY}
                         numerator={divCalc.rawNum}
                         denominator={divCalc.rawDen}
                         fontSize={fSize}
-                        fill={needsSimplify ? palette.inkPrimary : band.accentText}
+                        fill={hasExtraStep ? palette.inkPrimary : band.accentText}
                         fontFamily={palette.bodyFont}
                       />
 
                       {needsSimplify ? (
                         <g>
                           <text
-                            x={bodyCenterX + shiftLeft + step * 9 + 6}
-                            y={centerTextY(eqY, 15.5)}
+                            x={slotX(9)}
+                            y={centerTextY(eqY, opSize)}
                             fill={palette.inkPrimary}
                             fontFamily={palette.bodyFont}
-                            fontSize={15.5}
+                            fontSize={opSize}
                             fontWeight={700}
                             textAnchor="middle"
                             dominantBaseline="alphabetic"
@@ -1213,7 +1214,7 @@ function FractionOperationsPoster({
                             =
                           </text>
                           <StackedFraction
-                            x={bodyCenterX + shiftLeft + step * 10 + 8}
+                            x={slotX(10)}
                             y={eqY}
                             numerator={divCalc.reducedNum}
                             denominator={divCalc.reducedDen}
@@ -1225,11 +1226,11 @@ function FractionOperationsPoster({
                       ) : hasMixed ? (
                         <g>
                           <text
-                            x={bodyCenterX + shiftLeft + step * 9 + 6}
-                            y={centerTextY(eqY, 15.5)}
+                            x={slotX(9)}
+                            y={centerTextY(eqY, opSize)}
                             fill={palette.inkPrimary}
                             fontFamily={palette.bodyFont}
-                            fontSize={15.5}
+                            fontSize={opSize}
                             fontWeight={700}
                             textAnchor="middle"
                             dominantBaseline="alphabetic"
@@ -1237,7 +1238,7 @@ function FractionOperationsPoster({
                             =
                           </text>
                           <StackedFraction
-                            x={bodyCenterX + shiftLeft + step * 10 + 10}
+                            x={slotX(10) + 2}
                             y={eqY}
                             whole={divCalc.wholePart}
                             numerator={divCalc.remNum}
@@ -1253,11 +1254,11 @@ function FractionOperationsPoster({
                       {form.showDivisionNotes ? (
                         <g>
                           <text
-                            x={bodyCenterX + shiftLeft + step * 4}
-                            y={centerTextY(eqY - 25, 7.2)}
+                            x={slotX(4)}
+                            y={centerTextY(eqY - 25, 7)}
                             fill={palette.inkMuted}
                             fontFamily={palette.bodyFont}
-                            fontSize={7.2}
+                            fontSize={7}
                             fontWeight={700}
                             textAnchor="middle"
                             dominantBaseline="alphabetic"
@@ -1265,11 +1266,11 @@ function FractionOperationsPoster({
                             KEEP
                           </text>
                           <text
-                            x={bodyCenterX + shiftLeft + step * 5}
-                            y={centerTextY(eqY - 25, 7.2)}
+                            x={slotX(5)}
+                            y={centerTextY(eqY - 25, 7)}
                             fill={band.accentText}
                             fontFamily={palette.bodyFont}
-                            fontSize={7.2}
+                            fontSize={7}
                             fontWeight={700}
                             textAnchor="middle"
                             dominantBaseline="alphabetic"
@@ -1277,11 +1278,11 @@ function FractionOperationsPoster({
                             CHANGE
                           </text>
                           <text
-                            x={bodyCenterX + shiftLeft + step * 6}
-                            y={centerTextY(eqY - 25, 7.2)}
+                            x={slotX(6)}
+                            y={centerTextY(eqY - 25, 7)}
                             fill={band.accentText}
                             fontFamily={palette.bodyFont}
-                            fontSize={7.2}
+                            fontSize={7}
                             fontWeight={700}
                             textAnchor="middle"
                             dominantBaseline="alphabetic"
@@ -1299,11 +1300,11 @@ function FractionOperationsPoster({
             {/* Bottom rule explanation */}
             <text
               x={bodyCenterX}
-              y={centerTextY(cardY + cardH - 16, 8.6)}
+              y={centerTextY(cardY + cardH - 16, 8.4)}
               fill={palette.inkSecondary}
               fontFamily={palette.bodyFont}
-              fontSize={8.6}
-              fontWeight={500}
+              fontSize={8.4}
+              fontWeight={400}
               textAnchor="middle"
               dominantBaseline="alphabetic"
             >
@@ -1414,7 +1415,7 @@ function FractionsRulesPoster({
         fill={palette.inkSecondary}
         fontFamily={palette.bodyFont}
         fontSize={9}
-        fontWeight={500}
+        fontWeight={400}
         dominantBaseline="alphabetic"
       >
         Counts how many equal parts are shaded or shared
@@ -1446,7 +1447,7 @@ function FractionsRulesPoster({
         fill={palette.inkSecondary}
         fontFamily={palette.bodyFont}
         fontSize={9}
-        fontWeight={500}
+        fontWeight={400}
         dominantBaseline="alphabetic"
       >
         Total number of equal parts that make 1 whole (never 0)
@@ -1618,10 +1619,10 @@ function FractionsRulesPoster({
             </text>
             <g>
               <StackedFraction x={x + width * 0.13} y={subTop + headerBarH + 54} numerator="a" denominator="c" fontSize={13} fill={palette.inkPrimary} fontFamily={palette.bodyFont} />
-              <text x={x + width * 0.19} y={centerTextY(subTop + headerBarH + 54, 14)} fill={palette.inkPrimary} fontFamily={palette.bodyFont} fontSize={14} fontWeight={700} textAnchor="middle" dominantBaseline="alphabetic">−</text>
+              <line x1={x + width * 0.19 - 4.5} y1={subTop + headerBarH + 54} x2={x + width * 0.19 + 4.5} y2={subTop + headerBarH + 54} stroke={palette.inkPrimary} strokeWidth={2} strokeLinecap="round" />
               <StackedFraction x={x + width * 0.25} y={subTop + headerBarH + 54} numerator="b" denominator="c" fontSize={13} fill={palette.inkPrimary} fontFamily={palette.bodyFont} />
               <text x={x + width * 0.31} y={centerTextY(subTop + headerBarH + 54, 14)} fill={palette.inkPrimary} fontFamily={palette.bodyFont} fontSize={14} fontWeight={700} textAnchor="middle" dominantBaseline="alphabetic">=</text>
-              <StackedFraction x={x + width * 0.39} y={subTop + headerBarH + 54} numerator="a − b" denominator="c" fontSize={13} barWidth={44} fill={bandSub.accentText} fontFamily={palette.bodyFont} />
+              <StackedFraction x={x + width * 0.39} y={subTop + headerBarH + 54} numerator="a - b" denominator="c" fontSize={13} barWidth={44} fill={bandSub.accentText} fontFamily={palette.bodyFont} />
             </g>
 
             <line
@@ -1647,10 +1648,10 @@ function FractionsRulesPoster({
             </text>
             <g>
               <StackedFraction x={x + width * 0.58} y={subTop + headerBarH + 49} numerator="a" denominator="b" fontSize={12.5} fill={palette.inkPrimary} fontFamily={palette.bodyFont} />
-              <text x={x + width * 0.635} y={centerTextY(subTop + headerBarH + 49, 13.5)} fill={palette.inkPrimary} fontFamily={palette.bodyFont} fontSize={13.5} fontWeight={700} textAnchor="middle" dominantBaseline="alphabetic">−</text>
+              <line x1={x + width * 0.635 - 4.5} y1={subTop + headerBarH + 49} x2={x + width * 0.635 + 4.5} y2={subTop + headerBarH + 49} stroke={palette.inkPrimary} strokeWidth={2} strokeLinecap="round" />
               <StackedFraction x={x + width * 0.69} y={subTop + headerBarH + 49} numerator="c" denominator="d" fontSize={12.5} fill={palette.inkPrimary} fontFamily={palette.bodyFont} />
               <text x={x + width * 0.745} y={centerTextY(subTop + headerBarH + 49, 13.5)} fill={palette.inkPrimary} fontFamily={palette.bodyFont} fontSize={13.5} fontWeight={700} textAnchor="middle" dominantBaseline="alphabetic">=</text>
-              <StackedFraction x={x + width * 0.865} y={subTop + headerBarH + 49} numerator="(a×d) − (b×c)" denominator="b × d" fontSize={11.5} barWidth={82} fill={bandSub.accentText} fontFamily={palette.bodyFont} />
+              <StackedFraction x={x + width * 0.865} y={subTop + headerBarH + 49} numerator="(a×d) - (b×c)" denominator="b × d" fontSize={11.5} barWidth={82} fill={bandSub.accentText} fontFamily={palette.bodyFont} />
             </g>
             <text
               x={x + width * 0.75}
@@ -1658,7 +1659,7 @@ function FractionsRulesPoster({
               fill={palette.inkSecondary}
               fontFamily={palette.bodyFont}
               fontSize={8.2}
-              fontWeight={600}
+              fontWeight={400}
               textAnchor="middle"
               dominantBaseline="alphabetic"
             >
@@ -1957,7 +1958,7 @@ function ComparingPoster({ x, y, width, height, palette }: PosterBodyProps) {
                   fill={palette.inkSecondary}
                   fontFamily={palette.bodyFont}
                   fontSize={10}
-                  fontWeight={500}
+                  fontWeight={400}
                   dominantBaseline="alphabetic"
                 >
                   larger fraction
@@ -2009,7 +2010,7 @@ function ComparingPoster({ x, y, width, height, palette }: PosterBodyProps) {
                   fill={palette.inkSecondary}
                   fontFamily={palette.bodyFont}
                   fontSize={10}
-                  fontWeight={500}
+                  fontWeight={400}
                   dominantBaseline="alphabetic"
                 >
                   bigger slices
@@ -2174,7 +2175,7 @@ function ComparingPoster({ x, y, width, height, palette }: PosterBodyProps) {
                   fill={palette.inkSecondary}
                   fontFamily={palette.bodyFont}
                   fontSize={8.5}
-                  fontWeight={600}
+                  fontWeight={400}
                   textAnchor="middle"
                   dominantBaseline="alphabetic"
                 >
@@ -2339,7 +2340,7 @@ function SimplifyingPoster({ x, y, width, height, palette, form }: PosterBodyPro
         fill={palette.inkSecondary}
         fontFamily={palette.bodyFont}
         fontSize={9.8}
-        fontWeight={500}
+        fontWeight={400}
         textAnchor="middle"
         dominantBaseline="alphabetic"
       >
@@ -2438,7 +2439,7 @@ function SimplifyingPoster({ x, y, width, height, palette, form }: PosterBodyPro
         fill={palette.inkSecondary}
         fontFamily={palette.bodyFont}
         fontSize={9.8}
-        fontWeight={500}
+        fontWeight={400}
         textAnchor="middle"
         dominantBaseline="alphabetic"
       >
@@ -2576,10 +2577,10 @@ function TypesOfFractionsPoster({
         <text x={q1X + colW / 2} y={centerTextY(q1Y + headerH / 2, 10.5)} fill={palette.isInkSaver ? '#111111' : bandProper.onSolid} fontFamily={palette.bodyFont} fontSize={10.5} fontWeight={700} textAnchor="middle" dominantBaseline="alphabetic">
           PROPER FRACTION
         </text>
-        <text x={q1X + colW / 2} y={centerTextY(q1Y + headerH + 17, 9)} fill={palette.inkSecondary} fontFamily={palette.bodyFont} fontSize={9} fontWeight={600} textAnchor="middle" dominantBaseline="alphabetic">
-          The numerator is smaller than the
+        <text x={q1X + colW / 2} y={centerTextY(q1Y + headerH + 17, 8.8)} fill={palette.inkSecondary} fontFamily={palette.bodyFont} fontSize={8.8} fontWeight={400} textAnchor="middle" dominantBaseline="alphabetic">
+          Numerator is smaller than the
         </text>
-        <text x={q1X + colW / 2} y={centerTextY(q1Y + headerH + 29, 9)} fill={palette.inkSecondary} fontFamily={palette.bodyFont} fontSize={9} fontWeight={600} textAnchor="middle" dominantBaseline="alphabetic">
+        <text x={q1X + colW / 2} y={centerTextY(q1Y + headerH + 29, 8.8)} fill={palette.inkSecondary} fontFamily={palette.bodyFont} fontSize={8.8} fontWeight={400} textAnchor="middle" dominantBaseline="alphabetic">
           denominator (value is less than 1).
         </text>
 
@@ -2622,11 +2623,11 @@ function TypesOfFractionsPoster({
         <text x={q2X + colW / 2} y={centerTextY(q2Y + headerH / 2, 10.5)} fill={palette.isInkSaver ? '#111111' : bandImproper.onSolid} fontFamily={palette.bodyFont} fontSize={10.5} fontWeight={700} textAnchor="middle" dominantBaseline="alphabetic">
           IMPROPER FRACTION
         </text>
-        <text x={q2X + colW / 2} y={centerTextY(q2Y + headerH + 17, 9)} fill={palette.inkSecondary} fontFamily={palette.bodyFont} fontSize={9} fontWeight={600} textAnchor="middle" dominantBaseline="alphabetic">
-          The numerator is greater than or
+        <text x={q2X + colW / 2} y={centerTextY(q2Y + headerH + 17, 8.8)} fill={palette.inkSecondary} fontFamily={palette.bodyFont} fontSize={8.8} fontWeight={400} textAnchor="middle" dominantBaseline="alphabetic">
+          Numerator is greater than or equal
         </text>
-        <text x={q2X + colW / 2} y={centerTextY(q2Y + headerH + 29, 9)} fill={palette.inkSecondary} fontFamily={palette.bodyFont} fontSize={9} fontWeight={600} textAnchor="middle" dominantBaseline="alphabetic">
-          equal to the denominator (value ≥ 1).
+        <text x={q2X + colW / 2} y={centerTextY(q2Y + headerH + 29, 8.8)} fill={palette.inkSecondary} fontFamily={palette.bodyFont} fontSize={8.8} fontWeight={400} textAnchor="middle" dominantBaseline="alphabetic">
+          to denominator (value is 1 or more).
         </text>
 
         {[
@@ -2672,10 +2673,10 @@ function TypesOfFractionsPoster({
         <text x={q3X + colW / 2} y={centerTextY(q3Y + headerH / 2, 10.5)} fill={palette.isInkSaver ? '#111111' : bandMixed.onSolid} fontFamily={palette.bodyFont} fontSize={10.5} fontWeight={700} textAnchor="middle" dominantBaseline="alphabetic">
           MIXED NUMBER
         </text>
-        <text x={q3X + colW / 2} y={centerTextY(q3Y + headerH + 17, 9)} fill={palette.inkSecondary} fontFamily={palette.bodyFont} fontSize={9} fontWeight={600} textAnchor="middle" dominantBaseline="alphabetic">
+        <text x={q3X + colW / 2} y={centerTextY(q3Y + headerH + 17, 8.8)} fill={palette.inkSecondary} fontFamily={palette.bodyFont} fontSize={8.8} fontWeight={400} textAnchor="middle" dominantBaseline="alphabetic">
           A combination of a whole number
         </text>
-        <text x={q3X + colW / 2} y={centerTextY(q3Y + headerH + 29, 9)} fill={palette.inkSecondary} fontFamily={palette.bodyFont} fontSize={9} fontWeight={600} textAnchor="middle" dominantBaseline="alphabetic">
+        <text x={q3X + colW / 2} y={centerTextY(q3Y + headerH + 29, 8.8)} fill={palette.inkSecondary} fontFamily={palette.bodyFont} fontSize={8.8} fontWeight={400} textAnchor="middle" dominantBaseline="alphabetic">
           and a proper fraction.
         </text>
 
@@ -2736,15 +2737,15 @@ function TypesOfFractionsPoster({
               {form.showDivisionNotes ? (
                 <text
                   x={q3X + colW / 2}
-                  y={centerTextY(q3Y + rowH - 13, 8.2)}
+                  y={centerTextY(q3Y + rowH - 13, 8)}
                   fill={palette.inkMuted}
                   fontFamily={palette.monoFont}
-                  fontSize={8.2}
-                  fontWeight={600}
+                  fontSize={8}
+                  fontWeight={400}
                   textAnchor="middle"
                   dominantBaseline="alphabetic"
                 >
-                  Divide to convert: 8 ÷ 3 = 2 R 2 → 2 2/3
+                  Divide: 8 ÷ 3 = 2 R 2 = 2 2/3
                 </text>
               ) : null}
             </g>
@@ -2759,10 +2760,10 @@ function TypesOfFractionsPoster({
         <text x={q4X + colW / 2} y={centerTextY(q4Y + headerH / 2, 10.5)} fill={palette.isInkSaver ? '#111111' : bandEquiv.onSolid} fontFamily={palette.bodyFont} fontSize={10.5} fontWeight={700} textAnchor="middle" dominantBaseline="alphabetic">
           EQUIVALENT FRACTIONS
         </text>
-        <text x={q4X + colW / 2} y={centerTextY(q4Y + headerH + 17, 9)} fill={palette.inkSecondary} fontFamily={palette.bodyFont} fontSize={9} fontWeight={600} textAnchor="middle" dominantBaseline="alphabetic">
+        <text x={q4X + colW / 2} y={centerTextY(q4Y + headerH + 17, 8.8)} fill={palette.inkSecondary} fontFamily={palette.bodyFont} fontSize={8.8} fontWeight={400} textAnchor="middle" dominantBaseline="alphabetic">
           Different fractions that represent
         </text>
-        <text x={q4X + colW / 2} y={centerTextY(q4Y + headerH + 29, 9)} fill={palette.inkSecondary} fontFamily={palette.bodyFont} fontSize={9} fontWeight={600} textAnchor="middle" dominantBaseline="alphabetic">
+        <text x={q4X + colW / 2} y={centerTextY(q4Y + headerH + 29, 8.8)} fill={palette.inkSecondary} fontFamily={palette.bodyFont} fontSize={8.8} fontWeight={400} textAnchor="middle" dominantBaseline="alphabetic">
           the exact same amount of a whole.
         </text>
 

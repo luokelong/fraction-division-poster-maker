@@ -1,4 +1,4 @@
-import type { GradePresetId, PosterId, WallDepth } from '../types/print';
+import type { PosterId } from '../types/print';
 
 export interface PosterDefinition {
   id: PosterId;
@@ -72,62 +72,6 @@ export const ALL_POSTER_IDS: PosterId[] = POSTER_DEFINITIONS.map((p) => p.id);
 export const DIVISION_CORE_POSTER_IDS: PosterId[] = POSTER_DEFINITIONS.filter(
   (p) => p.divisionCore
 ).map((p) => p.id);
-
-export interface GradePresetConfig {
-  id: GradePresetId;
-  label: string;
-  shortLabel: string;
-  classroomLabel: string;
-  simplifyNumerator: number;
-  simplifyDenominator: number;
-  divNumA: number;
-  divDenA: number;
-  divNumB: number;
-  divDenB: number;
-  wallMaxDenominator: WallDepth;
-}
-
-export const GRADE_PRESETS: Record<GradePresetId, GradePresetConfig> = {
-  'grades-3-4': {
-    id: 'grades-3-4',
-    label: 'Grades 3–4 (Intro)',
-    shortLabel: 'Grades 3–4',
-    classroomLabel: 'Grades 3–4 Math Reference · Fractions & Division',
-    simplifyNumerator: 6,
-    simplifyDenominator: 8,
-    divNumA: 1,
-    divDenA: 2,
-    divNumB: 1,
-    divDenB: 4,
-    wallMaxDenominator: 8,
-  },
-  'grades-4-5': {
-    id: 'grades-4-5',
-    label: 'Grades 4–5 (Core)',
-    shortLabel: 'Grades 4–5',
-    classroomLabel: 'Grades 4–5 Math Reference · Fractions & Division',
-    simplifyNumerator: 12,
-    simplifyDenominator: 16,
-    divNumA: 3,
-    divDenA: 5,
-    divNumB: 2,
-    divDenB: 3,
-    wallMaxDenominator: 10,
-  },
-  'grades-5-6': {
-    id: 'grades-5-6',
-    label: 'Grades 5–6 (Extended)',
-    shortLabel: 'Grades 5–6',
-    classroomLabel: 'Grades 5–6 Math Reference · Fractions & Division',
-    simplifyNumerator: 18,
-    simplifyDenominator: 24,
-    divNumA: 4,
-    divDenA: 7,
-    divNumB: 2,
-    divDenB: 5,
-    wallMaxDenominator: 12,
-  },
-};
 
 export function gcd(a: number, b: number): number {
   let x = Math.abs(Math.trunc(a));
@@ -280,5 +224,5 @@ export function clampText(text: string, maxChars: number): string {
   if (cleaned.length <= maxChars) {
     return cleaned;
   }
-  return `${cleaned.slice(0, maxChars - 1).trimEnd()}…`;
+  return `${cleaned.slice(0, maxChars - 3).trimEnd()}...`;
 }

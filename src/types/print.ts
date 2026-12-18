@@ -33,13 +33,10 @@ export type PosterId =
   | 'simplifying'
   | 'types';
 
-export type GradePresetId = 'grades-3-4' | 'grades-4-5' | 'grades-5-6';
-
 export type WallDepth = 8 | 10 | 12;
 
 export interface PosterFormState extends Record<string, unknown> {
   classroomLabel: string;
-  gradePreset: GradePresetId;
   showDivisionNotes: boolean;
   selectedPosters: PosterId[];
   simplifyNumerator: number;
