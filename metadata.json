@@ -1,0 +1,8 @@
+{
+  "name": "Fraction & Division Poster Maker",
+  "description": "Customizable 100% vector printable 8-poster set covering fractions, division rules, conversions, operations, simplifying with GCF, comparing, fraction walls, and fraction types.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
