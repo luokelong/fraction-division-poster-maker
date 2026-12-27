@@ -1,3 +1,4 @@
+> This project is a branch tool of **[Print-Ready Tools: Turn Any Idea Into a Form-based Vector PDF Generator](https://printreadytool.com/)**. Visit [https://printreadytool.com/](https://printreadytool.com/) to explore more Form-based and Vector-based PDF Generators.
 # Fraction & Division Poster Maker
 
 Create a crisp, print-ready 8-poster classroom math reference pack in seconds right from your browser—no design software required. **Fraction & Division Poster Maker** lets teachers, homeschool parents, and students customize worked fraction and division examples, select any subset of the 8 posters, switch between US Letter and A4 paper sizes, and download a 100% vector PDF built for razor-sharp wall posters and binder handouts.
